@@ -34,7 +34,7 @@ git submodule init
 git submodule update --recursive
 # 显示基本帮助信息
 bash scripts/build.sh --help
-# 先运行一次，创建好基本的环境
+# 先运行一次，创建好基本的环境, 这里可能会失败，不影响
 bash scripts/build.sh --linux64
 # 运行完毕后，会在$HOME目录下创建Work/openocd-xxx/的文件夹
 # 我当前使用的这个xpack，会创建这个目录 ~/Work/openocd-0.10.0-15/openocd.git
