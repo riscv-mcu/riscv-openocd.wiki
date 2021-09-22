@@ -10,8 +10,8 @@
 常规的编译步骤参考： https://github.com/riscv-mcu/openocd-xpack/blob/xpack-nuclei-build/README-BUILD-Nuclei.md
 
 **一般情况下，我们会告诉你们我们当前使用的分支，例如**:
-- riscv-openocd: **riscv-upstream-staging**
-- openocd-xpack: **nuclei_internal/release/0.10.0-15**
+- riscv-openocd: **nuclei-develop**
+- openocd-xpack: **xpack_nuclei_next**
 
 ## 基本环境依赖
 
@@ -28,58 +28,61 @@ cd ~
 # git clone xpack的代码
 git clone https://github.com/riscv-mcu/openocd-xpack.git openocd-xpack
 cd openocd-xpack
-# 这里切换到 nuclei_internal/release/0.10.0-15 分支，并获取最新代码
-git checkout nuclei_internal/release/0.10.0-15
+# 这里切换到 xpack_nuclei_next 分支，并获取最新代码
+git switch xpack_nuclei_next
 git submodule init
 git submodule update --recursive
 # 显示基本帮助信息
 bash scripts/build.sh --help
 # 先运行一次，创建好基本的环境, 这里可能会失败，不影响
+# 基于模板scripts/common-source-template.sh创建openocd代码配置文件 scripts/common-source.sh
+cp scripts/common-source-template.sh scripts/common-source.sh
+# modify this scripts/common-source.sh
 bash scripts/build.sh --linux64
-# 运行完毕后，会在$HOME目录下创建Work/openocd-xxx/的文件夹
-# 我当前使用的这个xpack，会创建这个目录 ~/Work/openocd-0.10.0-15/openocd.git
-# 注意 openocd-0.10.0-15 可能会根据不同的xpack版本不一样，请自己注意
+# 运行完毕后，会在$HOME目录下创建Work/openocd-build/的文件夹
+# 我当前使用的这个xpack，会创建这个目录 ~/Work/openocd-build/openocd.git
+# 采用xpack_nuclei_next 分支的编译代码，后面统一会变成~/Work/openocd-build目录方便管理
 # 进入到这个目录, 并先重命名已存在的openocd.git目录
-cd ~/Work/openocd-0.10.0-15
+cd ~/Work/openocd-build
 mv openocd.git openocd.git.bk
 # git 克隆最新的代码
 git clone https://github.com/riscv-mcu/riscv-openocd.git openocd.git
 cd openocd.git
-# 这里假设checkout到riscv-upstream-staging分支, 并保证submodule代码下载下来
-git checkout riscv-upstream-staging
+# 这里假设checkout到nuclei-develop分支, 并保证submodule代码下载下来
+git switch nuclei-develop
 git submodule init
 git submodule update --recursive
 # 这里就可以修改你的代码，加上你的功能了
-## 在这个目录下~/Work/openocd-0.10.0-15/openocd.git就可以进行你的开发工作了
+## 在这个目录下~/Work/openocd-build/openocd.git就可以进行你的开发工作了
 ## 如果出现问题，建议先备份好你的代码，然后reset成一个干净的版本，然后运行 git clean -fdx .
 # 切回到openocd-xpack后，进行编译
 cd ~/openocd-xpack
 bash scripts/build.sh --all
 ~~~
 
-上面编译完毕的工具将会放在 `~/Work/openocd-0.10.0-15/deploy`目录下
+上面编译完毕的工具将会放在 `~/Work/openocd-build/deploy`目录下
 ~~~shell
-$ ll -lh ~/Work/openocd-0.10.0-15/deploy
-total 14M
--rw-r--r-- 1 hqfang nucleisys 3.7M May  8 17:34 nuclei-openocd-0.10.0-15-linux-x32.tgz
--rw-r--r-- 1 hqfang nucleisys  105 May  8 17:34 nuclei-openocd-0.10.0-15-linux-x32.tgz.sha
--rw-r--r-- 1 hqfang nucleisys 3.6M May  8 16:47 nuclei-openocd-0.10.0-15-linux-x64.tgz
--rw-r--r-- 1 hqfang nucleisys  105 May  8 16:47 nuclei-openocd-0.10.0-15-linux-x64.tgz.sha
--rw-r--r-- 1 hqfang nucleisys 3.5M May  8 17:58 nuclei-openocd-0.10.0-15-win32-x32.zip
--rw-r--r-- 1 hqfang nucleisys  105 May  8 17:58 nuclei-openocd-0.10.0-15-win32-x32.zip.sha
--rw-r--r-- 1 hqfang nucleisys 3.5M May  8 17:04 nuclei-openocd-0.10.0-15-win32-x64.zip
--rw-r--r-- 1 hqfang nucleisys  105 May  8 17:04 nuclei-openocd-0.10.0-15-win32-x64.zip.sha
+$ ls -l ~/Work/openocd-build/deploy
+total 14428
+-rw-r--r-- 1 hqfang nucleisys 3824635 Sep 22 14:56 nuclei-openocd-2021.09-linux-x32.tgz
+-rw-r--r-- 1 hqfang nucleisys     103 Sep 22 14:56 nuclei-openocd-2021.09-linux-x32.tgz.sha
+-rw-r--r-- 1 hqfang nucleisys 3739862 Sep 22 14:48 nuclei-openocd-2021.09-linux-x64.tgz
+-rw-r--r-- 1 hqfang nucleisys     103 Sep 22 14:48 nuclei-openocd-2021.09-linux-x64.tgz.sha
+-rw-r--r-- 1 hqfang nucleisys 3588350 Sep 22 15:02 nuclei-openocd-2021.09-win32-x32.zip
+-rw-r--r-- 1 hqfang nucleisys     103 Sep 22 15:02 nuclei-openocd-2021.09-win32-x32.zip.sha
+-rw-r--r-- 1 hqfang nucleisys 3594359 Sep 22 14:55 nuclei-openocd-2021.09-win32-x64.zip
+-rw-r--r-- 1 hqfang nucleisys     103 Sep 22 14:55 nuclei-openocd-2021.09-win32-x64.zip.sha
 ~~~
 
 ## 常见问题
 
 ### 如何开发自己的Flash Loader
 
-请参考 `riscv-openocd`代码目录下的`contrib/loaders/flash/fespi`
+请参考 `riscv-openocd`代码目录下的`contrib/loaders/flash/nuspi`
 
 ### 如何添加自己的SPI驱动支持
 
-请参考 `riscv-openocd`代码目录下的`src/flash/nor/fespi.c`
+请参考 `riscv-openocd`代码目录下的`src/flash/nor/nuspi.c`
 
 ### 如何添加一个新的Flash支持
 
@@ -96,4 +99,4 @@ total 14M
 
 ### 代码pre-commit check报错推送不上去
 
-push时带上`--no-verify`，例如`git push --no-verify mcu riscv-upstream-staging`
+push时带上`--no-verify`，例如`git push --no-verify mcu nuclei-develop`
