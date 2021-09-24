@@ -102,3 +102,14 @@ total 14428
 ### 代码pre-commit check报错推送不上去
 
 push时带上`--no-verify`，例如`git push --no-verify mcu nuclei-develop`
+
+### 如何进行flash下载的校验工作
+
+可以使用openocd提供的`program filename [preverify] [verify] [reset] [exit] [offset]`功能进行校验,
+参见 https://openocd.org/doc/html/Flash-Commands.html#flashprogrammingcommands
+
+假设目前在gdb窗口下，需要下载和校验一个名为helloworld.hex的文件，则可以使用如下命令:
+
+~~~
+(gdb) monitor program helloworld.hex verify
+~~~
