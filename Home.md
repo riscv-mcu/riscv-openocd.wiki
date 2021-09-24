@@ -113,3 +113,5 @@ push时带上`--no-verify`，例如`git push --no-verify mcu nuclei-develop`
 ~~~
 (gdb) monitor program helloworld.hex verify
 ~~~
+
+如下下载校验失败，可以检查一下是否flash被写保护了，这个一般查看对应的Flash的`Status Register`可以查到。
