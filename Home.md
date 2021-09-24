@@ -13,6 +13,8 @@
 - riscv-openocd: **nuclei-develop**
 - openocd-xpack: **xpack_nuclei_next**
 
+> **注意**: 这里代码可能会被强制覆盖更新(forced push), 拉取使用时请务必仔细check
+
 ## 基本环境依赖
 
 首先确保当前环境为Linux 64位，最好为Ubuntu 20.04 LTS，并且安装好docker等依赖，参考 [Prerequisites for building xPack binaries](https://xpack.github.io/xbb/prerequisites/)
