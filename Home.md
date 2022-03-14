@@ -86,6 +86,12 @@ total 14428
 
 请参考 `riscv-openocd`代码目录下的`src/flash/nor/nuspi.c`
 
+### 如何查看当前支持的Flash型号
+
+请参考 `riscv-openocd`代码目录下的[src/flash/nor/spi.c](https://github.com/riscv-mcu/riscv-openocd/blob/nuclei-develop/src/flash/nor/spi.c)
+
+> 注意: 由于并非所有的Flash型号都做过测试，不能保证代码中列举的Flash均可以正常工作。
+
 ### 如何添加一个新的Flash支持
 
 请参考 `riscv-openocd`这个commit https://github.com/riscv-mcu/riscv-openocd/commit/67c247cb2218b6c5e0a482b0c91cd8d8de789791
