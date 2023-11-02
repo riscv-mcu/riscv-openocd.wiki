@@ -1,5 +1,9 @@
 # Nuclei OpenOCD编译开发流程
 
+## 版本记录
+
+- Nuclei OpenOCD 2023.10 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2023.10
+
 ## OpenOCD代码和编译工具
 
 **openocd日常开发和编译会用到如下代码和工具**:
