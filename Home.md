@@ -35,6 +35,7 @@ cd ~
 git clone https://github.com/riscv-mcu/openocd-xpack.git openocd-xpack
 cd openocd-xpack
 # 这里切换到 xpack_nuclei_next 分支，并获取最新代码
+# 注意 这里 切换的分支 请务必和你预期切换的一致，这里的xpack_nuclei_next只是示意
 git switch xpack_nuclei_next
 git submodule init
 git submodule update --recursive
@@ -55,6 +56,7 @@ mv openocd.git openocd.git.bk
 git clone https://github.com/riscv-mcu/riscv-openocd.git openocd.git
 cd openocd.git
 # 这里假设checkout到nuclei-develop分支, 并保证submodule代码下载下来
+# 注意 这里 切换的分支 请务必和你预期切换的一致，这里的nuclei-develop只是示意
 git switch nuclei-develop
 git submodule init
 git submodule update --recursive
