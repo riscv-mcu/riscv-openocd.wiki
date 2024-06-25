@@ -136,7 +136,7 @@ total 14428
 
 ### OpenOCD如何使用
 
-请参见编译好的openocd目录下的 `doc/pdf/openocd.pdf`
+请参见编译好的openocd目录下的 `doc/pdf/openocd.pdf`, 一些常见的使用说明参见 https://doc.nucleisys.com/nuclei_tools/openocd/index.html
 
 ### 常见问题搜索渠道
 
