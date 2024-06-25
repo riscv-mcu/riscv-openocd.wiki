@@ -63,7 +63,7 @@ bash scripts/build.sh --help
 cp scripts/common-source-template.sh scripts/common-source.sh
 # modify this scripts/common-source.sh to match your environment
 
-# 下载依赖的docker环境
+# 下载依赖的docker环境，需要联网
 bash ./scripts/build.sh preload-images
 
 # 下面开始准备 openocd的代码
@@ -89,6 +89,7 @@ git submodule update --recursive
 # 注意构建openocd的时候需要在 openocd-xpack目录下进行构建，建议新开一个终端
 # 切回到openocd-xpack后，进行编译
 cd ~/openocd-xpack
+# 这里构建第一次的时候，需要联网下载一些第三方依赖的库，请注意确保网络通畅，后续再构建的时候一般情况下不需要再联网
 bash scripts/build.sh --all
 ~~~
 
