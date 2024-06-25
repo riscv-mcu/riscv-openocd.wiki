@@ -11,17 +11,34 @@
 - openocd代码仓库 **riscv-openocd**： https://github.com/riscv-mcu/riscv-openocd
 - openocd编译工具仓库 **openocd-xpack**：https://github.com/riscv-mcu/openocd-xpack
 
-常规的编译步骤参考： https://github.com/riscv-mcu/openocd-xpack/blob/xpack-nuclei-build/README-BUILD-Nuclei.md
 
 **一般情况下，我们会告诉你们我们当前使用的分支，例如**:
-- riscv-openocd: **nuclei-develop**
-- openocd-xpack: **xpack_nuclei_next**
+- riscv-openocd: **nuclei/2024**
+- openocd-xpack: **nuclei_xpack**
 
 > **注意**: 这里代码可能会被强制覆盖更新(forced push), 拉取使用时请务必仔细check
 
 ## 基本环境依赖
 
-首先确保当前环境为Linux 64位，最好为Ubuntu 20.04 LTS，并且安装好docker等依赖，参考 [Prerequisites for building xPack binaries](https://xpack.github.io/xbb/prerequisites/)
+首先确保当前环境为Linux 64位，最好为Ubuntu 20.04 LTS，并且安装好docker等依赖
+
+详细请参考 [Prerequisites for building xPack binaries - GNU/Linux](https://xpack.github.io/xbb/prerequisites/)
+
+**下面是参考命令:**
+
+
+~~~shell
+# Install docker dependencies
+sudo apt update
+sudo apt install -y curl wget git docker.io
+sudo usermod -aG docker `whoami`
+# To use openocd + HBird Debugger, you need to setup udev rules
+# It is also documented in https://www.nucleisys.com/upload/files/doc/nucleistudio/Nuclei_Studio_User_Guide.202402.pdf
+wget https://github.com/riscv-mcu/ses_nuclei_sdk_projects/raw/master/misc/99-openocd.rules
+sudo cp -f 99-openocd.rules /etc/udev/rules.d/
+sudo usermod -a -G plugdev `whoami`
+sudo usermod -a -G dialout `whoami`
+~~~
 
 ## 编译开发一般步骤
 
@@ -34,9 +51,9 @@ cd ~
 # git clone xpack的代码
 git clone https://github.com/riscv-mcu/openocd-xpack.git openocd-xpack
 cd openocd-xpack
-# 这里切换到 xpack_nuclei_next 分支，并获取最新代码
-# 注意 这里 切换的分支 请务必和你预期切换的一致，这里的xpack_nuclei_next只是示意
-git switch xpack_nuclei_next
+# 这里切换到 nuclei_xpack 分支，并获取最新代码
+# 注意 这里 切换的分支 请务必和你预期切换的一致，这里的nuclei_xpack只是示意
+git switch nuclei_xpack
 git submodule init
 git submodule update --recursive
 # 显示基本帮助信息
@@ -44,32 +61,41 @@ bash scripts/build.sh --help
 # 先运行一次，创建好基本的环境, 这里可能会失败，不影响
 # 基于模板scripts/common-source-template.sh创建openocd代码配置文件 scripts/common-source.sh
 cp scripts/common-source-template.sh scripts/common-source.sh
-# modify this scripts/common-source.sh
-bash scripts/build.sh --linux64
-# 运行完毕后，会在$HOME目录下创建Work/openocd-build/的文件夹
-# 我当前使用的这个xpack，会创建这个目录 ~/Work/openocd-build/openocd.git
-# 采用xpack_nuclei_next 分支的编译代码，后面统一会变成~/Work/openocd-build目录方便管理
+# modify this scripts/common-source.sh to match your environment
+
+# 下载依赖的docker环境
+bash ./scripts/build.sh preload-images
+
+# 下面开始准备 openocd的代码
+mkdir -p ~/Work/openocd-build/
+# 运行完毕后，会在$HOME目录下创建 Work/openocd-build/ 的文件夹
+# 我当前使用的这个nuclei_xpack分支，会创建这个目录 ~/Work/openocd-build/openocd.git
+# 采用nuclei_xpack分支的编译代码，后面统一会变成~/Work/openocd-build目录方便管理
 # 进入到这个目录, 并先重命名已存在的openocd.git目录
 cd ~/Work/openocd-build
-mv openocd.git openocd.git.bk
-# git 克隆最新的代码
+# git 克隆最新的代码到 openocd.git
+# 这里只用下载一次，后续的代码维护可以直接在这个目录下进行，构建的源码也是从这里出来的
 git clone https://github.com/riscv-mcu/riscv-openocd.git openocd.git
 cd openocd.git
-# 这里假设checkout到nuclei-develop分支, 并保证submodule代码下载下来
+# 这里假设checkout到 nuclei/2024 分支, 并保证submodule代码下载下来
 # 注意 这里 切换的分支 请务必和你预期切换的一致，这里的nuclei-develop只是示意
-git switch nuclei-develop
+git switch nuclei/2024
 git submodule init
 git submodule update --recursive
-# 这里就可以修改你的代码，加上你的功能了
+# 这里就可以修改openocd的代码满足你的需求
 ## 在这个目录下~/Work/openocd-build/openocd.git就可以进行你的开发工作了
 ## 如果出现问题，建议先备份好你的代码，然后reset成一个干净的版本，然后运行 git clean -fdx .
+
+# 注意构建openocd的时候需要在 openocd-xpack目录下进行构建，建议新开一个终端
 # 切回到openocd-xpack后，进行编译
 cd ~/openocd-xpack
 bash scripts/build.sh --all
 ~~~
 
 上面编译完毕的工具将会放在 `~/Work/openocd-build/deploy`目录下
+
 ~~~shell
+# 目录结构类似于下面这样，这里的 2021.09 会是你自己 openocd-xpack/scripts/VERSION中的定义
 $ ls -l ~/Work/openocd-build/deploy
 total 14428
 -rw-r--r-- 1 hqfang nucleisys 3824635 Sep 22 14:56 nuclei-openocd-2021.09-linux-x32.tgz
@@ -87,6 +113,12 @@ total 14428
 ### 如何开发自己的Flash Loader
 
 请参考 `riscv-openocd`代码目录下的`contrib/loaders/flash/nuspi`
+
+这个是 `gd32vw55x`的flash loader开发的commit ， 可以参考 https://github.com/riscv-mcu/riscv-openocd/commit/f042794abdc219b9e75b1b7a6005726c095be73a
+
+### 不想重新构建openocd，但是想增加自己的flash支持
+
+这个功能可以通过我们的openocd flashloader实现，详细参见 https://github.com/riscv-mcu/openflashloader
 
 ### 如何添加自己的SPI驱动支持
 
@@ -113,7 +145,7 @@ total 14428
 
 ### 代码pre-commit check报错推送不上去
 
-push时带上`--no-verify`，例如`git push --no-verify mcu nuclei-develop`
+push时带上`--no-verify`，例如`git push --no-verify mcu nuclei/2024`
 
 ### 如何进行flash下载的校验工作
 
@@ -127,3 +159,7 @@ push时带上`--no-verify`，例如`git push --no-verify mcu nuclei-develop`
 ~~~
 
 如下下载校验失败，可以检查一下是否flash被写保护了，这个一般查看对应的Flash的`Status Register`可以查到。
+
+## curl: (60) SSL certificate problem: certificate has expired issue
+
+Modify `./scripts/helper/common-functions-source.sh` in **openocd-xpack**: change `curl --fail -L -o` to `curl --fail -k -L -o`
