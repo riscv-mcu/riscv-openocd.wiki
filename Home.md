@@ -40,6 +40,9 @@ sudo usermod -a -G plugdev `whoami`
 sudo usermod -a -G dialout `whoami`
 ~~~
 
+
+执行上面的安装动作以后，需要重启系统，确保用户组生效。
+
 ## 编译开发一般步骤
 
 这里先git下载好openocd-xpack的代码(里面包含submodule，请确保submodule代码也一并下载)，然后切换到对应的分支，假设编译工具代码位于 `~/openocd-xpack`目录，并且进入到了这个目录下。
@@ -168,3 +171,8 @@ Modify `./scripts/helper/common-functions-source.sh` in **openocd-xpack**: chang
 ## fatal: unable to access 'https://github.com/riscv-mcu/openocd-xpack.git/': gnutls_handshake() failed: The TLS connection was non-properly terminated.
 
 重试 git clone的命令，这个一般是网络不好原因，因为需要访问github网站
+
+## docker: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post "http://%2Fvar%2Frun%2Fdocker.sock/v1.24/containers/create": dial unix /var/run/docker.sock: connect: permission denied.
+See 'docker run --help'.
+
+安装完毕docker.io软件和设置用户组以后，需要重启下系统才可以。
