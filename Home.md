@@ -164,3 +164,7 @@ push时带上`--no-verify`，例如`git push --no-verify mcu nuclei/2024`
 ## curl: (60) SSL certificate problem: certificate has expired issue
 
 Modify `./scripts/helper/common-functions-source.sh` in **openocd-xpack**: change `curl --fail -L -o` to `curl --fail -k -L -o`
+
+## fatal: unable to access 'https://github.com/riscv-mcu/openocd-xpack.git/': gnutls_handshake() failed: The TLS connection was non-properly terminated.
+
+重试 git clone的命令，这个一般是网络不好原因，因为需要访问github网站
