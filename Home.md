@@ -51,13 +51,14 @@ sudo usermod -a -G dialout `whoami`
 ## 确保所有的环境依赖都已装好
 # 进入HOME目录
 cd ~
-# git clone xpack的代码
+# git clone xpack的代码， 可能失败，没有执行成功就多试几次
 git clone https://github.com/riscv-mcu/openocd-xpack.git openocd-xpack
 cd openocd-xpack
 # 这里切换到 nuclei_xpack 分支，并获取最新代码
 # 注意 这里 切换的分支 请务必和你预期切换的一致，这里的nuclei_xpack只是示意
 git switch nuclei_xpack
 git submodule init
+# 可能失败，没有执行成功就多试几次
 git submodule update --recursive
 # 显示基本帮助信息
 bash scripts/build.sh --help
@@ -66,7 +67,7 @@ bash scripts/build.sh --help
 cp scripts/common-source-template.sh scripts/common-source.sh
 # modify this scripts/common-source.sh to match your environment
 
-# 下载依赖的docker环境，需要联网
+# 下载依赖的docker环境，需要联网，可能失败多次，没有执行成功就多试几次
 bash ./scripts/build.sh preload-images
 
 # 下面开始准备 openocd的代码
@@ -78,6 +79,7 @@ mkdir -p ~/Work/openocd-build/
 cd ~/Work/openocd-build
 # git 克隆最新的代码到 openocd.git
 # 这里只用下载一次，后续的代码维护可以直接在这个目录下进行，构建的源码也是从这里出来的
+# 可能失败，需要多重试几次，取决于github访问情况
 git clone https://github.com/riscv-mcu/riscv-openocd.git openocd.git
 cd openocd.git
 # 这里假设checkout到 nuclei/2024 分支, 并保证submodule代码下载下来
