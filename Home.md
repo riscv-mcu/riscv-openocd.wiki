@@ -178,3 +178,22 @@ Modify `./scripts/helper/common-functions-source.sh` in **openocd-xpack**: chang
 See 'docker run --help'.
 
 安装完毕docker.io软件和设置用户组以后，需要重启下系统才可以。
+
+## docker镜像一直拉取不下来
+
+2024.07.04 测试可用 https://dockerhub.icu/
+
+为了加速镜像拉取，你可以使用以下命令设置 registry mirror:
+
+~~~shell
+sudo tee /etc/docker/daemon.json <<EOF
+{
+    "registry-mirrors": ["https://dockerhub.icu"]
+}
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+~~~
+
+可以关注这个 [Docker Hub 镜像加速器](https://gist.github.com/y0ngb1n/7e8f16af3242c7815e7ca2f0833d3ea6)
