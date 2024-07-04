@@ -68,6 +68,7 @@ cp scripts/common-source-template.sh scripts/common-source.sh
 # modify this scripts/common-source.sh to match your environment
 
 # 下载依赖的docker环境，需要联网，可能失败多次，没有执行成功就多试几次
+# 实在拉取不下来只能用镜像方案了，参见最下面的FAQ
 bash ./scripts/build.sh preload-images
 
 # 下面开始准备 openocd的代码
