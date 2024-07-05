@@ -71,7 +71,13 @@ cp scripts/common-source-template.sh scripts/common-source.sh
 # 实在拉取不下来只能用镜像方案了，参见最下面的FAQ
 bash ./scripts/build.sh preload-images
 
-# 下面开始准备 openocd的代码
+# 下面开始准备 openocd的代码 和 需要的第三方库 https://drive.weixin.qq.com/s?k=ABcAKgdSAFcJkeGEEl
+mkdir -p ~/Work/cache
+
+# 下载 这里的openocd构建需要的第三方库 https://drive.weixin.qq.com/s?k=ABcAKgdSAFcJkeGEEl
+# 解压到 ~/Work/cache目录下，应该是如下文件
+# ftd2xx.zip  hidapi-0.8.0-rc1.zip  libftdi1-1.4.tar.bz2  libiconv-1.15.tar.gz  libusb-1.0.22.tar.bz2  libusb-compat-0.1.5.tar.bz2  libusb-win32-src-1.2.6.0.zip
+
 mkdir -p ~/Work/openocd-build/
 # 运行完毕后，会在$HOME目录下创建 Work/openocd-build/ 的文件夹
 # 我当前使用的这个nuclei_xpack分支，会创建这个目录 ~/Work/openocd-build/openocd.git
@@ -176,9 +182,22 @@ Modify `./scripts/helper/common-functions-source.sh` in **openocd-xpack**: chang
 重试 git clone的命令，这个一般是网络不好原因，因为需要访问github网站
 
 ## docker: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post "http://%2Fvar%2Frun%2Fdocker.sock/v1.24/containers/create": dial unix /var/run/docker.sock: connect: permission denied.
-See 'docker run --help'.
 
 安装完毕docker.io软件和设置用户组以后，需要重启下系统才可以。
+
+## 编译openocd过程中依赖的第三方的库一直下载不下来
+
+可以看是什么库下载不下来，下载卡住的位置都会有提示下载的连接，可以自行下载后，放在 `~/Work/cache` 目录下
+
+这里是我们构建某个版本后，下载的 `~/Work/cache` 目录的压缩包 https://drive.weixin.qq.com/s?k=ABcAKgdSAFc2ZzdPZR
+
+可以下载以后解压放在这个 目录下
+
+~~~shell
+rvlab@rvlab-vm:~/Work/cache$ ls
+ftd2xx.zip  hidapi-0.8.0-rc1.zip  libftdi1-1.4.tar.bz2  libiconv-1.15.tar.gz  libusb-1.0.22.tar.bz2  libusb-compat-0.1.5.tar.bz2  libusb-win32-src-1.2.6.0.zip
+~~~
+
 
 ## docker镜像一直拉取不下来
 
