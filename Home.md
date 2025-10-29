@@ -13,7 +13,7 @@
 - openocd编译工具仓库 **openocd-xpack**：https://github.com/riscv-mcu/openocd-xpack
 
 
-**一般情况下，我们会告诉你们我们当前使用的分支，例如**:
+**一般情况下，我们会在版本发布Release Note告诉你们我们当前使用的分支和Tag，例如**:
 - riscv-openocd: **nuclei/2024**
 - openocd-xpack: **nuclei_xpack**
 
