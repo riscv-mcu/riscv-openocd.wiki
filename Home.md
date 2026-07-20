@@ -2,6 +2,9 @@
 
 ## 版本记录
 
+> 这里可能更新不及时，最新版本请自行点击 https://github.com/riscv-mcu/riscv-openocd/releases/latest
+
+- Nuclei OpenOCD 2025.10 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2025.10
 - Nuclei OpenOCD 2025.02 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2025.02
 - Nuclei OpenOCD 2024.06 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2024.06
 
@@ -14,7 +17,7 @@
 
 
 **一般情况下，我们会在版本发布Release Note告诉你们我们当前使用的分支和Tag，例如**:
-- riscv-openocd: **nuclei/2024**
+- riscv-openocd: **nuclei/2025.10**
 - openocd-xpack: **nuclei_xpack**
 
 > **注意**: 这里代码可能会被强制覆盖更新(forced push), 拉取使用时请务必仔细check
@@ -90,9 +93,9 @@ cd ~/Work/openocd-build
 # 可能失败，需要多重试几次，取决于github访问情况
 git clone https://github.com/riscv-mcu/riscv-openocd.git openocd.git
 cd openocd.git
-# 这里假设checkout到 nuclei/2024 分支, 并保证submodule代码下载下来
+# 这里假设checkout到 nuclei/2025.10 分支, 并保证submodule代码下载下来
 # 注意 这里 切换的分支 请务必和你预期切换的一致，这里的nuclei-develop只是示意
-git switch nuclei/2024
+git switch nuclei/2025.10
 git submodule init
 git submodule update --recursive
 # 这里就可以修改openocd的代码满足你的需求
@@ -159,7 +162,7 @@ total 14428
 
 ### 代码pre-commit check报错推送不上去
 
-push时带上`--no-verify`，例如`git push --no-verify mcu nuclei/2024`
+push时带上`--no-verify`，例如`git push --no-verify mcu nuclei/2025.10`
 
 ### 如何进行flash下载的校验工作
 
