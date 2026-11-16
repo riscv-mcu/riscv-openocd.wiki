@@ -4,6 +4,7 @@
 
 > 这里可能更新不及时，最新版本请自行点击 https://github.com/riscv-mcu/riscv-openocd/releases/latest
 
+- Nuclei OpenOCD 2026.10 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2026.10
 - Nuclei OpenOCD 2025.10 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2025.10
 - Nuclei OpenOCD 2025.02 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2025.02
 - Nuclei OpenOCD 2024.06 发布: 参见 https://github.com/riscv-mcu/riscv-openocd/releases/tag/nuclei-2024.06
@@ -17,7 +18,7 @@
 
 
 **一般情况下，我们会在版本发布Release Note告诉你们我们当前使用的分支和Tag，例如**:
-- riscv-openocd: **nuclei/2025.10**
+- riscv-openocd: **nuclei/2026.10**
 - openocd-xpack: **nuclei_xpack**
 
 > **注意**: 这里代码可能会被强制覆盖更新(forced push), 拉取使用时请务必仔细check
